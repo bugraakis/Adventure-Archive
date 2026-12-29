@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Buğra’s Archive</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111413">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<meta name="description" content="Daggerheart maceralarımızın bölüm bölüm arşivi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Buğra’s Archive">
+<meta property="og:description" content="Hangisine bakmak istersin?">
+<meta property="og:image" content="https://bugraakis.github.io/Bugras-Archive/resim/onizleme.jpg">
+<link rel="icon" href="resim/ikon.png">
+<link rel="apple-touch-icon" href="resim/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<style>
+:root{--bg:#111413;--card:#f4f3e7;--ink:#161a19;--soft:#565b57;--pale:#f4f3e7;--dim:#a3a89f;--n:3;--gap:clamp(28px,5vw,68px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--pale);color-scheme:dark;font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid #e9b949;outline-offset:4px}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding-block:26px 10px}
+h1{margin:0;font-size:22px;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav button{min-height:44px;color:var(--dim);border-bottom:1.5px solid transparent}
+nav button[aria-pressed=true]{color:var(--pale);border-color:currentColor}
+section{padding-block:22px 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+h2{margin:0;font-size:17px;font-weight:500}
+.ok{display:flex;align-items:center;gap:8px;color:var(--dim);font-variant-numeric:tabular-nums}
+.row{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:-12px 0 0;padding:12px 0 0;list-style:none}
+.row img,.ray img{-webkit-user-drag:none}
+.row::-webkit-scrollbar{display:none}
+.row li{flex:0 0 calc((100% - (var(--n) - 1)*var(--gap))/var(--n));scroll-snap-align:start;display:flex;justify-content:center}
+.pul{background:var(--card);color:var(--ink);}
+.kart{width:100%;max-width:350px;aspect-ratio:275/456;display:flex;flex-direction:column;text-align:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.row li:nth-child(even) .kart{flex-direction:column-reverse}
+.kart>.rs{width:100%;height:50%;display:block;flex:none;background-repeat:no-repeat}
+.yazi{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:26px 24px 24px}
+.row li:nth-child(even) .yazi{flex-direction:column-reverse}
+.ust{display:flex;justify-content:flex-end}
+.no{font-size:33px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+.ad{display:block;font-size:clamp(21px,2.05vw,25px);font-weight:600;line-height:1.14;letter-spacing:-.015em;text-wrap:balance}
+.soz{display:block;margin-top:8px;font-size:15px;line-height:1.35;color:var(--soft)}
+@media(hover:hover){.kart:hover{transform:translateY(-6px)}}
+dialog{border:0;padding:0;margin:0;inset:0;width:100%;height:100%;max-width:none;max-height:none;background:none;color:var(--ink);overflow:hidden}
+.ray{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x;user-select:none;-webkit-user-select:none}
+.ray::-webkit-scrollbar{display:none}
+.kare{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:16px}
+.kare>.pul{width:min(680px,100%)}
+/* bölüm açıkken arkadaki sayfa yerinde durur */
+html.kilit{overflow:hidden;overscroll-behavior:none}
+.kilit body{position:fixed;left:0;right:0;overflow:hidden}
+dialog{touch-action:pan-x;overscroll-behavior:contain}
+dialog::backdrop{background:#0a0c0bf0}
+.buyuk{max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;color-scheme:light;scrollbar-width:none;cursor:pointer}
+.buyuk:focus{outline:0}
+html{scrollbar-width:none}
+html::-webkit-scrollbar,.buyuk::-webkit-scrollbar{display:none}
+.buyuk img{width:100%;height:auto;display:block}
+.oku{padding:24px clamp(22px,5vw,40px) 38px}
+.oku .eser{margin:26px 0 0;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.oku h3{margin:20px 0 4px;font-size:clamp(28px,5vw,40px);line-height:1.07;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.oku .soz{margin:0 0 20px;font-size:17px}
+.oku p{margin:0 0 14px;max-width:64ch;font-size:16.5px}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gizli:focus-visible{width:auto;height:44px;padding-inline:18px;clip-path:none;right:16px;top:16px;background:var(--bg);color:var(--pale)}
+.hata{padding:60px 0;color:var(--dim)}
+/* giriş sayfası: hangi campaign? */
+.giris .wrap{min-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;padding-block:28px}
+.giris header{flex-direction:column;justify-content:center;gap:6px;padding:0 0 30px;text-align:center}
+.giris h1{font-size:clamp(25px,2.6vw,32px)}.giris #grup{cursor:default}
+#soru{margin:0;color:var(--dim);font-size:17px}[hidden]{display:none!important}
+.secim{display:flex;flex-wrap:wrap;justify-content:center;gap:28px var(--gap);margin:0;padding:0;list-style:none}
+.secim li{flex:0 1 clamp(230px,calc((100vh - 200px)*.6),330px);display:flex}
+.secim li:nth-child(even) .kart,.secim li:nth-child(even) .yazi{flex-direction:column-reverse}
+.secim .rs{background-size:cover}.secim .ad{font-size:clamp(23px,2.3vw,28px)}
+.secim .ust{font-size:15px;color:var(--soft)}
+@media(max-width:1023px){:root{--n:2}}
+@media(max-width:639px){:root{--n:1}
+ header{padding-top:20px}.kart{max-width:330px}.ad{font-size:24px}
+ .giris header{padding-bottom:22px}.secim{flex-direction:column;align-items:center;gap:22px}.secim li{flex:none;width:min(100%,330px)}
+ .secim .kart,.secim li:nth-child(even) .kart{aspect-ratio:auto;flex-direction:column-reverse}.secim .rs{height:clamp(92px,calc(40vh - 132px),170px)}
+ .secim .yazi,.secim li:nth-child(even) .yazi{flex-direction:row-reverse;align-items:flex-end;gap:12px;padding:18px 22px 20px}.secim .ust{flex:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1><button id="grup" title="Giriş sayfası">Buğra’s Archive</button></h1><p id="soru" hidden>Hangisine bakmak istersin?</p><nav id="nav" aria-label="Campaign"></nav></header>
+<main id="main"><p class="hata">Bölümler yükleniyor.</p></main>
+</div>
+<dialog id="dlg" aria-label="Bölüm"><div class="ray" id="ray"></div><button class="gizli" id="dKapat">Kapat</button></dialog>
+<script>
+{
+/* Bölümler Google Sheets'ten canlı gelir (KAYNAK). Beklerken son görülen hâl ya da bolumler.json gösterilir. */
+const KAYNAK='https://script.google.com/macros/s/AKfycbwkcHADW5V-w7cAAI5OM24W6URkZxA4j-r2XN1YNy5dsWXMy3WFJhOFLWmeEnFnPJSdng/exec?veri=1';
+/* yeni sezona resim: resim/ klasörüne koy, buraya btbb-3 ya da jesana-3 gibi ekle (oran = genişlik / yükseklik) */
+const RESIM={
+ btbb:{oran:1.4716,veri:'resim/btbb.webp'},
+ 'btbb-2':{oran:2.8078,veri:'resim/btbb-2.webp'},
+ jesana:{oran:1.1277,veri:'resim/jesana.webp'},
+ 'jesana-2':{oran:1.7784,veri:'resim/jesana-2.webp'}};
+const BILGI={
+ 'Before The Banners Burn':{id:'btbb',grup:'Five Banners Burning, Daggerheart',eser:'Daggerheart, Five Banners Burning. © Darrington Press LLC.'},
+ 'Jesaña’s Fear':{id:'jesana',giris:1,grup:'Dark Heart of Andaluria, Daggerheart',eser:'Daggerheart: Hope & Fear, Dark Heart of Andaluria. ™ ve © 2025 Darrington Press LLC.'}};
+/* kesit: [soldan, üstten, genişlik], hepsi resmin genişliğine oranla */
+const KESIT={btbb:[[0,.05,.52],[.29,.33,.56],[.36,.03,.54],[.06,.27,.5],[.47,.19,.53],[0,0,.79],[.22,.1,.5],[.42,.3,.58],[0,.3,.52],[.13,0,.81]],jesana:[[.274,.33,.533],[.357,.026,.394],[.453,.342,.377],[.153,.415,.385]],
+ 'btbb-2':[[.1,.01,.42],[.56,.01,.42],[.33,.01,.42],[.12,.07,.3],[.62,.06,.32],[.45,.06,.34]],
+ 'jesana-2':[[.22,.06,.6],[0,.06,.6],[.4,.05,.6],[.25,.13,.5]]};
+const $=i=>document.getElementById(i), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const oku=R=>R.filter(x=>/^S\d+E[\d.]+/i.test(x[0])).map(x=>{const k=x[0],m=k.match(/^S(\d+)E([\d.]+)/i);return{k,s:+m[1],e:+m[2],no:+m[2]===0?'Yakında':Number.isInteger(+m[2])?String(+m[2]).padStart(2,'0'):m[2].replace(/^0+/,''),ad:x[1],tx:x[2],sz:x[3]}}).sort((a,b)=>a.s-b.s||a.e-b.e).filter((b,i,T)=>b.e||!T.some(x=>x.s===b.s&&x.e));
+let CAMP=[],ADR=location.hash.slice(1);
+const git_=(k,yerine)=>{if(k===ADR)return;ADR=k;history[yerine?'replaceState':'pushState'](null,'',k?'#'+k:location.pathname+location.search);yol()};
+let cur=null,at=-1;
+/* pulun tırtıklı kenarı: kartın ölçüsüne göre tek parça yol çizilir (Safari tekrar eden maskeyi kaydırıyor) */
+const kes=new ResizeObserver(L=>{for(const e of L){const p=e.target,B=e.borderBoxSize?.[0],W=B?B.inlineSize:p.offsetWidth,H=B?B.blockSize:p.offsetHeight;if(!W||!H)continue;
+ const r=4.5,nx=Math.round(W/r/3),ny=Math.round(H/r/3),x=W/nx,y=H/ny,f=v=>v.toFixed(2),A=(a,b)=>`A${r} ${r} 0 0 0 ${f(a)} ${f(b)}`;let d=`M${r} 0`;
+ for(let i=1;i<nx;i++)d+=`L${f(i*x-r)} 0`+A(i*x+r,0);d+=`L${f(W-r)} 0`+A(W,r);
+ for(let i=1;i<ny;i++)d+=`L${W} ${f(i*y-r)}`+A(W,i*y+r);d+=`L${W} ${f(H-r)}`+A(W-r,H);
+ for(let i=nx-1;i>0;i--)d+=`L${f(i*x+r)} ${H}`+A(i*x-r,H);d+=`L${r} ${H}`+A(0,H-r);
+ for(let i=ny-1;i>0;i--)d+=`L0 ${f(i*y+r)}`+A(0,i*y-r);d+=`L0 ${r}`+A(r,0);
+ p.style.clipPath=p.style.webkitClipPath=`path('${d}Z')`}});
+/* sezonun kendi resmi varsa (btbb-2 gibi) o, yoksa resmi olan en yeni önceki sezonunki. S02E00 = henüz başlamamış sezonun kartı, ilk bölüm girilince kendiliğinden kalkar */
+const rk=(c,s)=>{for(let n=+s;n>1;n--)if(RESIM[c.id+'-'+n])return c.id+'-'+n;return RESIM[c.id]?c.id:'btbb'};
+const resim=(e,c,b)=>{const k=rk(c,b.s),r=RESIM[k],K=KESIT[k]||KESIT.btbb,i=c.b.filter(x=>x.s===b.s).indexOf(b),[x,y,w]=K[i%K.length],y1=Math.max(0,1/r.oran-w/1.2);e.style.cssText=`background-image:var(--r-${k});background-size:${100/w}% auto;background-position:${w<1?x/(1-w)*100:0}% ${y1?Math.min(1,y/y1)*100:0}%`};
+for(const k in RESIM)document.documentElement.style.setProperty('--r-'+k,`url(${new URL(RESIM[k].veri,location.href).href})`);
+const kod=(c,b)=>(c.id+'-'+b.k).toLowerCase().replace(/\./g,'-');
+/* giriş sayfası: her campaign için bir pul, dokununca o campaign açılır */
+const ACI={btbb:'50% 38%','btbb-2':'18% 50%',jesana:'50% 100%','jesana-2':'45% 60%'};
+const giris=()=>{cur=null;kapa();document.body.className='giris';$('soru').hidden=false;$('nav').hidden=true;$('grup').textContent='Buğra’s Archive';
+ const U=el('ul','secim');CAMP.forEach(c=>{const li=el('li'),k=el('button','pul kart'),y=el('span','yazi'),z=el('span'),i=el('span','rs');
+  /* en son sezonun resmi (yoksa resmi olan en yeni sezonunki); BILGI'de giris yazılıysa hep o sezonunki */const g=rk(c,c.giris||c.b.at(-1).s);i.style.backgroundImage=`var(--r-${g})`;i.style.backgroundPosition=ACI[g]||'50% 38%';
+  z.append(el('span','ad',c.ad),el('span','soz',c.grup));y.append(el('span','ust',Object.values(c.b.reduce((t,b)=>({...t,[b.s]:b.e}),{})).reduce((x,y)=>x+y,0)+' Bölüm'),z);k.append(y,i);k.onclick=()=>git_(c.id);li.append(k);U.append(li);kes.observe(k)});
+ $('main').replaceChildren(U);scrollTo(0,0)};
+const ciz=c=>{cur=c;document.body.className='';$('soru').hidden=true;$('nav').hidden=false;$('grup').textContent=c.grup;[...$('nav').children].forEach((b,i)=>b.setAttribute('aria-pressed',CAMP[i]===c));
+ const M=$('main');M.textContent='';
+ for(const s of [...new Set(c.b.map(b=>b.s))]){
+  const L=c.b.filter(b=>b.s===s),S=el('section'),T=el('div','top'),O=el('div','ok'),say=el('span'),U=el('ul','row');
+  O.append(say);T.append(el('h2','',s+'. Sezon'),O);
+  L.forEach(b=>{const li=el('li'),k=el('button','pul kart'),y=el('span','yazi'),u=el('span','ust'),z=el('span'),im=el('span','rs');
+   resim(im,c,b);
+   u.append(el('span','no',b.no));z.append(el('span','ad',b.ad),el('span','soz',b.sz));y.append(u,z);k.append(y,im);
+   k.onclick=()=>git_(kod(c,b));li.append(k);U.append(li);kes.observe(k)});
+  const adim=()=>{const A=U.children;return A.length>1?A[1].offsetLeft-A[0].offsetLeft:U.clientWidth},gor=()=>Math.max(1,Math.round((U.clientWidth+1)/adim())),
+  yer=()=>{if(!U.isConnected||!U.clientWidth)return;const n=Math.min(gor(),L.length),f=Math.min(Math.round(U.scrollLeft/adim()),L.length-n);say.textContent=!L.at(-1).e?'':n>1?`${L[f].no} – ${L[f+n-1].no} / ${L.at(-1).no}`:`${L[f].e} / ${L.at(-1).e}`},
+  git=d=>U.scrollBy({left:d*gor()*adim(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  U.addEventListener('scroll',yer,{passive:true});U.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();git(1)}if(e.key==='ArrowLeft'){e.preventDefault();git(-1)}});
+  S.append(T,U);M.append(S);surukle(U,adim);const ro=new ResizeObserver(yer);ro.observe(U);yer()}
+};
+/* fareyle tutup atma: kart dümdüz kayar, bırakınca sıradakine oturur (dokunmatikte tarayıcı kendisi yapar) */
+const surukle=(U,adim)=>{let x0=null,s0=0,son=0,hiz=0,oynadi=false;
+ U.addEventListener('dragstart',e=>e.preventDefault());
+ U.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;x0=son=e.clientX;s0=U.scrollLeft;hiz=0;oynadi=false});
+ addEventListener('pointermove',e=>{if(x0===null||e.pointerType!=='mouse')return;const d=e.clientX-x0;if(!oynadi&&Math.abs(d)<6)return;oynadi=true;U.style.scrollSnapType='none';hiz=.6*hiz+.4*(e.clientX-son);son=e.clientX;U.scrollLeft=s0-d});
+ const birak=()=>{if(x0===null)return;x0=null;if(!oynadi)return;const a=adim(),d=U.scrollLeft-s0,yon=Math.abs(hiz)>2?-Math.sign(hiz):0;let k=Math.round(U.scrollLeft/a);if(yon&&Math.sign(d)===yon)k=Math.max(k*yon,(Math.round(s0/a)+yon)*yon)*yon;else if(Math.abs(d)>a*.18&&k===Math.round(s0/a))k+=Math.sign(d);
+  kaydir(U,k*a);const bit=()=>{U.style.scrollSnapType='';U.removeEventListener('scrollend',bit)};U.addEventListener('scrollend',bit);setTimeout(bit,700)};
+ addEventListener('pointerup',birak);addEventListener('pointercancel',birak);
+ U.addEventListener('click',e=>{if(oynadi){e.preventDefault();e.stopPropagation();oynadi=false}},true)};
+const kaydir=(U,x)=>U.scrollTo({left:x,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+/* bölüm açıkken sayfa kilidi: arka sayfa kaymaz, telefonda adres çubuğu oynamaz */
+let kY=null;
+const kilitle=()=>{if(kY!==null)return;kY=scrollY;document.body.style.top=-kY+'px';document.documentElement.classList.add('kilit')};
+const coz=()=>{if(kY===null)return;const y=kY;kY=null;document.documentElement.classList.remove('kilit');document.body.style.top='';scrollTo(0,y)};
+const kapa=()=>{if($('dlg').open)$('dlg').close();coz()};
+/* dik kaydırma yalnızca kartın içinde ve kart o yöne kayabiliyorsa çalışır, yana kaydırmaya dokunulmaz */
+let dX=0,dY=0,dK=null,dYon='';
+$('dlg').addEventListener('touchstart',e=>{const t=e.touches[0];dX=t.clientX;dY=t.clientY;dK=e.target.closest?.('.buyuk');dYon=''},{passive:true});
+$('dlg').addEventListener('touchmove',e=>{if(e.touches.length>1)return;const t=e.touches[0],x=t.clientX-dX,y=t.clientY-dY;
+ if(!dYon){if(!x&&!y)return;if(Math.abs(x)>Math.abs(y))dYon='yan';else{const K=dK;dYon=K&&(y<0?K.scrollTop+K.clientHeight<K.scrollHeight-1:K.scrollTop>0)?'kart':'dur'}}
+ if(dYon==='dur'&&e.cancelable)e.preventDefault()},{passive:false});
+const R=$('ray');
+const ac=i=>{const D=$('dlg'),acik=D.open;if(acik&&i===at)return;at=i;
+ if(!acik){R.replaceChildren(...cur.b.map(b=>{const k=el('div','kare'),q=el('article','pul buyuk'),m=el('img'),o=el('div','oku'),u=el('div','ust'),r=RESIM[rk(cur,b.s)];q.tabIndex=0;q.setAttribute('aria-label',b.ad);
+   m.alt='';m.src=r.veri;m.style.aspectRatio=r.oran;u.append(el('span','no',b.no));o.append(u,el('h3','',b.ad),el('span','soz',b.sz),...b.tx.split(/\n+/).filter(Boolean).map(t=>el('p','',t)),el('p','eser',cur.eser));q.append(m,o);k.append(q);kes.observe(q);return k}));
+  kilitle();D.showModal();R.style.scrollSnapType='none';R.scrollLeft=i*R.clientWidth;R.style.scrollSnapType='';R.children[i].firstChild.focus({preventScroll:true})}
+ else kaydir(R,i*R.clientWidth)};
+let bekle=0;R.addEventListener('scroll',()=>{clearTimeout(bekle);bekle=setTimeout(()=>{if(!$('dlg').open)return;const i=Math.round(R.scrollLeft/R.clientWidth);if(!cur.b[i])return;at=i;git_(kod(cur,cur.b[i]),true)},140)},{passive:true});
+/* fare tekerleği: her tıkta bir kart yana gider. Açılan bölüm uzunsa önce kendi içinde kayar, sonunda sıradakine geçer. */
+let top_=0,sonT=0,kilit=0,icT=0,hdf=0,hdfT=0;
+addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+ const acik=$('dlg').open,S=[...document.querySelectorAll('.row')],U=acik?R:e.target.closest?.('section')?.querySelector('.row')||(S.length===1?S[0]:null);if(!U)return;
+ const yon=Math.sign(e.deltaY),t=e.timeStamp;
+ if(acik){const b=e.target.closest?.('.buyuk');if(b&&(yon>0?b.scrollTop+b.clientHeight<b.scrollHeight-1:b.scrollTop>1)){icT=t;return}if(t-icT<350){icT=t;e.preventDefault();return}}
+ const A=U.children,a=acik?R.clientWidth:A.length>1?A[1].offsetLeft-A[0].offsetLeft:U.clientWidth,enc=Math.round((U.scrollWidth-U.clientWidth)/a),k=t-hdfT<600?hdf:Math.round(U.scrollLeft/a),y=k+yon;
+ if(y<0||y>enc){if(acik||document.documentElement.scrollHeight<=innerHeight+1)e.preventDefault();else if(t-hdfT<500)e.preventDefault();return}
+ e.preventDefault();if(t<kilit)return;if(t-sonT>250)top_=0;sonT=t;top_+=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);if(Math.abs(top_)<50)return;
+ top_=0;kilit=t+170;hdf=y;hdfT=t;kaydir(U,y*a)},{passive:false});
+let en=innerWidth;addEventListener('resize',()=>{if(innerWidth!==en){en=innerWidth;if($('dlg').open)R.scrollLeft=at*R.clientWidth}});
+surukle(R,()=>R.clientWidth);
+const yol=()=>{const h=ADR,c=CAMP.find(c=>h===c.id||h.startsWith(c.id+'-'));if(!c){giris();return}if(c!==cur)ciz(c);const i=c.b.findIndex(b=>kod(c,b)===h);if(i>=0)ac(i);else kapa()};
+$('grup').onclick=()=>git_('');
+$('dlg').addEventListener('close',()=>{coz();if(cur&&ADR!==cur.id)git_(cur.id);if(sira){const v=sira;sira=null;kur(v)}});
+$('dlg').addEventListener('click',kapa);
+$('dlg').addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();if(cur.b[at+d])ac(at+d)}});
+addEventListener('popstate',()=>{ADR=location.hash.slice(1);if(CAMP.length)yol()});
+/* veri: aynıysa dokunma, bölüm açıkken gelirse kapanınca uygula */
+let eski='',sira=null;
+const kur=v=>{const y=JSON.stringify(v);if(y===eski)return;if($('dlg').open){sira=v;return}
+ const C=v.map((v,i)=>({id:'c'+(i+1),grup:v.ad,eser:'',...BILGI[v.ad.replace(/'/g,'’')],ad:v.ad,b:oku(v.satir)})).filter(c=>c.b.length);if(!C.length)return;
+ eski=y;CAMP=C;cur=null;$('nav').replaceChildren(...C.map(c=>{const b=el('button','',c.ad);b.onclick=()=>git_(c.id);return b}));
+ const Y=scrollY;yol();scrollTo(0,Y)};
+const uygun=v=>Array.isArray(v)&&v.length&&v.every(x=>x&&typeof x.ad==='string'&&Array.isArray(x.satir));
+(async()=>{
+ let s=null;try{s=JSON.parse(localStorage.getItem('bolumler'))}catch{}
+ if(uygun(s))kur(s);
+ const canli=fetch(KAYNAK).then(r=>{if(!r.ok)throw 0;return r.json()}).then(v=>{if(!uygun(v))throw 0;kur(v);try{localStorage.setItem('bolumler',JSON.stringify(v))}catch{}return true}).catch(()=>false);
+ if(!eski)try{const v=await(await fetch('bolumler.json')).json();if(!eski&&uygun(v))kur(v)}catch{}
+ if(!await canli&&!eski)$('main').replaceChildren(el('p','hata','Bölümler şu an yüklenemedi. Sayfayı yenileyin.'));
+})();
+}
+</script>
+</body>
+</html>
