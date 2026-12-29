@@ -1,6 +1,6 @@
 # Buğra’s Archive
 
-Episode Archive of Our Daggerheart Adventures: https://bugraakis.github.io/Bugras-Archive/
+Episode Archive of Our Daggerheart Adventures: https://bugraakis.github.io/Adventure-Archive/
 
 - **Episodes** come live from a Google Sheet. Editing the sheet is enough, nothing has to change here.
 - **`bolumler.json`** is a backup copy of the sheet. It is shown when the sheet cannot be reached.
