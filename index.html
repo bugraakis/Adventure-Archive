@@ -144,8 +144,12 @@ const yukle=(k,src,ek)=>new Promise((t,h)=>{const i=new Image();i.referrerPolicy
 const tablodan=async(C,canli)=>{let d=false,K=null;try{K=await caches.open('sezon')}catch{}
  await Promise.all(C.flatMap(c=>Object.entries(c.gorsel||{}).map(async([s,u])=>{const k=ana(c,+s),v=RESIM[k],yer='sezon-gorseli/'+k;if(v&&!v.tablo&&u.endsWith('/'+v.veri))return;
   try{if(!canli){const e=await K?.match(yer);if(!e)return;const b=await e.blob();await yukle(k,URL.createObjectURL(b),{boy:b.size})}
-   else{let b=null;try{const e=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer'});if(e.ok)b=await e.blob()}catch{}
-    if(b&&v?.boy===b.size)return;await yukle(k,b?URL.createObjectURL(b):u,{boy:b?.size});if(b)K?.put(yer,new Response(b)).catch(()=>{})}
+   else{/* "#" ile başlayan değer, hücreye yüklenmiş resmin imzasıdır. Resmin kendisini köprü verir, imza aynıysa yeniden indirilmez */
+    let b=null;const im='imza-'+k;try{if(u[0]==='#'){if(v?.tablo&&localStorage.getItem(im)===u)return;
+      const e=await(await fetch(KAYNAK+'?sekme='+encodeURIComponent(c.ad)+'&sezon='+s)).json();if(e.veri)b=await(await fetch('data:'+e.tur+';base64,'+e.veri)).blob()}
+     else{const e=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer'});if(e.ok)b=await e.blob()}}catch{}
+    if(!b&&u[0]==='#')return;if(b&&v?.boy===b.size)return;await yukle(k,b?URL.createObjectURL(b):u,{boy:b?.size});
+    if(b)K?.put(yer,new Response(b)).then(()=>{if(u[0]==='#')localStorage.setItem(im,u)}).catch(()=>{})}
    d=true}catch{}})));
  return d};
 const kod=(c,b)=>(c.id+'-'+b.k).toLowerCase().replace(/\./g,'-');
@@ -225,7 +229,7 @@ addEventListener('popstate',()=>{ADR=location.hash.slice(1);if(CAMP.length)yol()
 /* veri: aynıysa dokunma, bölüm açıkken gelirse kapanınca uygula */
 let eski='',sira=null;
 const bilgi=ad=>BILGI[ad.replace(/'/g,'’')]||{},kisa=t=>t.toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const gorseller=(v,canli)=>tablodan(v.map(x=>({id:bilgi(x.ad).id||kisa(x.ad),gorsel:x.gorsel})),canli);
+const gorseller=(v,canli)=>tablodan(v.map(x=>({ad:x.ad,id:bilgi(x.ad).id||kisa(x.ad),gorsel:x.gorsel})),canli);
 const kur=v=>{const y=JSON.stringify([v.map(x=>[x.ad,x.alt,x.satir]),Object.values(RESIM).map(x=>x.veri)]);if(y===eski)return;if($('dlg').open){sira=v;return}
  const C=v.map((v,i)=>{const B=bilgi(v.ad);return{eser:'',...B,id:B.id||kisa(v.ad)||'c'+(i+1),grup:v.alt||B.grup||'',ad:v.ad,b:oku(v.satir),gorsel:v.gorsel}});if(!C.length)return;
  eski=y;CAMP=C;cur=null;
