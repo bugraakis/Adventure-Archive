@@ -10,10 +10,11 @@
 <meta name="description" content="Daggerheart maceralarımızın bölüm bölüm arşivi.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Buğra’s Archive">
-<meta property="og:description" content="Hangisine bakmak istersin?">
-<meta property="og:image" content="https://bugraakis.github.io/Adventure-Archive/resim/onizleme.jpg">
-<link rel="icon" href="resim/ikon.png">
-<link rel="apple-touch-icon" href="resim/ikon.png">
+<meta property="og:description" content="Hangisini okumak istersiniz?">
+<meta property="og:image" content="https://bugraakis.github.io/Adventure-Archive/Images/Link-Preview.jpg">
+<link rel="icon" type="image/png" sizes="48x48" href="Images/Logo-Small.png">
+<link rel="icon" type="image/png" sizes="192x192" href="Images/Logo.png">
+<link rel="apple-touch-icon" href="Images/Logo-Phone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
@@ -25,12 +26,12 @@ body{margin:0;background:var(--bg);color:var(--pale);color-scheme:dark;font:16px
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid #e9b949;outline-offset:4px}
 .wrap{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding-block:26px 10px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px 28px;padding-block:16px 10px;position:sticky;top:0;z-index:2;background:var(--bg)}
 h1{margin:0;font-size:22px;font-weight:600;line-height:1.15;letter-spacing:-.01em}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px}
-nav button{min-height:44px;color:var(--dim);border-bottom:1.5px solid transparent}
+nav{display:flex;gap:4px 20px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}h1{flex:none}#grup{min-height:44px;text-align:left}
+nav button{flex:none;min-height:44px;font-variant-numeric:tabular-nums;color:var(--dim);border-bottom:1.5px solid transparent}
 nav button[aria-pressed=true]{color:var(--pale);border-color:currentColor}
-section{padding-block:22px 34px}
+section{padding-block:22px 34px;scroll-margin-top:70px}section:last-child:not(:first-child){min-height:calc(100dvh - 70px)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
 h2{margin:0;font-size:17px;font-weight:500}
 .ok{display:flex;align-items:center;gap:8px;color:var(--dim);font-variant-numeric:tabular-nums}
@@ -42,6 +43,7 @@ h2{margin:0;font-size:17px;font-weight:500}
 .kart{width:100%;max-width:350px;aspect-ratio:275/456;display:flex;flex-direction:column;text-align:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .row li:nth-child(even) .kart{flex-direction:column-reverse}
 .kart>.rs{width:100%;height:50%;display:block;flex:none;background-repeat:no-repeat}
+.kart>.bos{background:#dcdccd}
 .yazi{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:26px 24px 24px}
 .row li:nth-child(even) .yazi{flex-direction:column-reverse}
 .ust{display:flex;justify-content:flex-end}
@@ -71,21 +73,24 @@ html::-webkit-scrollbar,.buyuk::-webkit-scrollbar{display:none}
 .oku p{margin:0 0 14px;max-width:64ch;font-size:16.5px}
 .gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .gizli:focus-visible{width:auto;height:44px;padding-inline:18px;clip-path:none;right:16px;top:16px;background:var(--bg);color:var(--pale)}
-.hata{padding:60px 0;color:var(--dim)}
+.bosb{padding-top:22px}.hata{padding:60px 0;color:var(--dim)}
 /* giriş sayfası: hangi campaign? */
 .giris .wrap{min-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;padding-block:28px}
-.giris header{flex-direction:column;justify-content:center;gap:6px;padding:0 0 30px;text-align:center}
+.giris header{position:static;flex-direction:column;justify-content:center;gap:6px;padding:0 0 30px;text-align:center}
 .giris h1{font-size:clamp(25px,2.6vw,32px)}.giris #grup{cursor:default}
 #soru{margin:0;color:var(--dim);font-size:17px}[hidden]{display:none!important}
 .secim{display:flex;flex-wrap:wrap;justify-content:center;gap:28px var(--gap);margin:0;padding:0;list-style:none}
-.secim li{flex:0 1 clamp(230px,calc((100vh - 200px)*.6),330px);display:flex}
+.secim li{flex:0 0 min(clamp(230px,calc((100vh - 200px)*.6),330px),calc((100% - (var(--n) - 1)*var(--gap))/var(--n)));display:flex}
+/* üçten fazla campaign: ilk sıra biraz kısalır ki alttakinin üst kısmı görünsün */
+.secim.cok{row-gap:36px}.secim.cok li{flex-basis:min(clamp(230px,calc((100vh - 290px)*.6),330px),calc((100% - (var(--n) - 1)*var(--gap))/var(--n)))}
+.giris:has(.cok) .wrap{justify-content:flex-start}
 .secim li:nth-child(even) .kart,.secim li:nth-child(even) .yazi{flex-direction:column-reverse}
 .secim .rs{background-size:cover}.secim .ad{font-size:clamp(23px,2.3vw,28px)}
 .secim .ust{font-size:15px;color:var(--soft)}
 @media(max-width:1023px){:root{--n:2}}
 @media(max-width:639px){:root{--n:1}
- header{padding-top:20px}.kart{max-width:330px}.ad{font-size:24px}
- .giris header{padding-bottom:22px}.secim{flex-direction:column;align-items:center;gap:22px}.secim li{flex:none;width:min(100%,330px)}
+ header{padding-top:10px}.kart{max-width:330px}.ad{font-size:24px}
+ .giris header{padding-bottom:22px}.secim{flex-direction:column;align-items:center;gap:22px}.secim li,.secim.cok li{flex:none;width:min(100%,330px)}
  .secim .kart,.secim li:nth-child(even) .kart{aspect-ratio:auto;flex-direction:column-reverse}.secim .rs{height:clamp(92px,calc(40vh - 132px),170px)}
  .secim .yazi,.secim li:nth-child(even) .yazi{flex-direction:row-reverse;align-items:flex-end;gap:12px;padding:18px 22px 20px}.secim .ust{flex:none}
 }
@@ -94,20 +99,20 @@ html::-webkit-scrollbar,.buyuk::-webkit-scrollbar{display:none}
 </head>
 <body>
 <div class="wrap">
-<header><h1><button id="grup" title="Giriş sayfası">Buğra’s Archive</button></h1><p id="soru" hidden>Hangisine bakmak istersin?</p><nav id="nav" aria-label="Campaign"></nav></header>
+<header><h1><button id="grup" title="Giriş sayfası">Buğra’s Archive</button></h1><p id="soru" hidden>Hangisini okumak istersiniz?</p><nav id="nav" aria-label="Sezonlar"></nav></header>
 <main id="main"><p class="hata">Bölümler yükleniyor.</p></main>
 </div>
 <dialog id="dlg" aria-label="Bölüm"><div class="ray" id="ray"></div><button class="gizli" id="dKapat">Kapat</button></dialog>
 <script>
 {
-/* Bölümler Google Sheets'ten canlı gelir (KAYNAK). Beklerken son görülen hâl ya da bolumler.json gösterilir. */
-const KAYNAK='https://script.google.com/macros/s/AKfycbwkcHADW5V-w7cAAI5OM24W6URkZxA4j-r2XN1YNy5dsWXMy3WFJhOFLWmeEnFnPJSdng/exec?veri=1';
-/* yeni sezona resim: resim/ klasörüne koy, buraya btbb-3 ya da jesana-3 gibi ekle (oran = genişlik / yükseklik) */
+/* Bölümler Google Sheets'ten canlı gelir (KAYNAK). Beklerken son görülen hâl ya da Episodes.json gösterilir. */
+const KAYNAK='https://script.google.com/macros/s/AKfycbxPYKp7_qUDDOFskxbPxW4omiU-BO97BOvBKlwO8tMTLnHZNK3x1EkbrkN0qBTUVhELvg/exec';
+/* sitede hazır duran resimler (oran = genişlik / yükseklik). Tablodaki "Sezon Görseli" hücresine başka bir resim konursa onun yerine geçer */
 const RESIM={
- btbb:{oran:1.4716,veri:'resim/btbb.webp'},
- 'btbb-2':{oran:2.8078,veri:'resim/btbb-2.webp'},
- jesana:{oran:1.1277,veri:'resim/jesana.webp'},
- 'jesana-2':{oran:1.7784,veri:'resim/jesana-2.webp'}};
+ btbb:{oran:1.4716,veri:'Images/Before-The-Banners-Burn-S01.webp'},
+ 'btbb-2':{oran:2.8078,veri:'Images/Before-The-Banners-Burn-S02.webp'},
+ jesana:{oran:1.1277,veri:'Images/Jesanas-Fear-S01.webp'},
+ 'jesana-2':{oran:1.7784,veri:'Images/Jesanas-Fear-S02.webp'}};
 const BILGI={
  'Before The Banners Burn':{id:'btbb',grup:'Five Banners Burning, Daggerheart',eser:'Daggerheart, Five Banners Burning. © Darrington Press LLC.'},
  'Jesaña’s Fear':{id:'jesana',giris:1,grup:'Dark Heart of Andaluria, Daggerheart',eser:'Daggerheart: Hope & Fear, Dark Heart of Andaluria. ™ ve © 2025 Darrington Press LLC.'}};
@@ -129,22 +134,38 @@ const kes=new ResizeObserver(L=>{for(const e of L){const p=e.target,B=e.borderBo
  for(let i=ny-1;i>0;i--)d+=`L0 ${f(i*y+r)}`+A(0,i*y-r);d+=`L0 ${r}`+A(r,0);
  p.style.clipPath=p.style.webkitClipPath=`path('${d}Z')`}});
 /* sezonun kendi resmi varsa (btbb-2 gibi) o, yoksa resmi olan en yeni önceki sezonunki. S02E00 = henüz başlamamış sezonun kartı, ilk bölüm girilince kendiliğinden kalkar */
-const rk=(c,s)=>{for(let n=+s;n>1;n--)if(RESIM[c.id+'-'+n])return c.id+'-'+n;return RESIM[c.id]?c.id:'btbb'};
-const resim=(e,c,b)=>{const k=rk(c,b.s),r=RESIM[k],K=KESIT[k]||KESIT.btbb,i=c.b.filter(x=>x.s===b.s).indexOf(b),[x,y,w]=K[i%K.length],y1=Math.max(0,1/r.oran-w/1.2);e.style.cssText=`background-image:var(--r-${k});background-size:${100/w}% auto;background-position:${w<1?x/(1-w)*100:0}% ${y1?Math.min(1,y/y1)*100:0}%`};
-for(const k in RESIM)document.documentElement.style.setProperty('--r-'+k,`url(${new URL(RESIM[k].veri,location.href).href})`);
+const ana=(c,n)=>n>1?c.id+'-'+n:c.id;
+const rk=(c,s)=>{for(let n=+s;n>0;n--)if(RESIM[ana(c,n)])return ana(c,n);for(const n in c.gorsel||{})if(RESIM[ana(c,+n)])return ana(c,+n);return''};
+const resim=(e,c,b)=>{const k=rk(c,b.s),r=RESIM[k];if(!r){e.classList.add('bos');return}const K=!r.tablo&&KESIT[k]||KESIT.btbb.map(([x,y,w])=>{const g=Math.min(w,1.2/r.oran);return[Math.min(x,1-g),y,g]}),i=c.b.filter(x=>x.s===b.s).indexOf(b),[x,y,w]=K[i%K.length],y1=Math.max(0,1/r.oran-w/1.2);e.style.cssText=`background-image:var(--r-${k});background-size:${100/w}% auto;background-position:${w<1?x/(1-w)*100:0}% ${y1?Math.min(1,y/y1)*100:0}%`};
+const boya=k=>document.documentElement.style.setProperty('--r-'+k,`url("${new URL(RESIM[k].veri,location.href).href}")`);
+for(const k in RESIM)boya(k);
+/* tablodan gelen resim: indirilir, ölçüsü alınır ve sonraki açılış için tarayıcıda saklanır (Google'ın verdiği adres kısa ömürlüdür) */
+const yukle=(k,src,ek)=>new Promise((t,h)=>{const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>{RESIM[k]={oran:i.naturalWidth/i.naturalHeight,veri:src,tablo:true,...ek};boya(k);t()};i.onerror=h;i.src=src});
+const tablodan=async(C,canli)=>{let d=false,K=null;try{K=await caches.open('sezon')}catch{}
+ await Promise.all(C.flatMap(c=>Object.entries(c.gorsel||{}).map(async([s,u])=>{const k=ana(c,+s),v=RESIM[k],yer='sezon-gorseli/'+k;if(v&&!v.tablo&&u.endsWith('/'+v.veri))return;
+  try{if(!canli){const e=await K?.match(yer);if(!e)return;const b=await e.blob();await yukle(k,URL.createObjectURL(b),{boy:b.size})}
+   else{let b=null;try{const e=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer'});if(e.ok)b=await e.blob()}catch{}
+    if(b&&v?.boy===b.size)return;await yukle(k,b?URL.createObjectURL(b):u,{boy:b?.size});if(b)K?.put(yer,new Response(b)).catch(()=>{})}
+   d=true}catch{}})));
+ return d};
 const kod=(c,b)=>(c.id+'-'+b.k).toLowerCase().replace(/\./g,'-');
 /* giriş sayfası: her campaign için bir pul, dokununca o campaign açılır */
 const ACI={btbb:'50% 38%','btbb-2':'18% 50%',jesana:'50% 100%','jesana-2':'45% 60%'};
 const giris=()=>{cur=null;kapa();document.body.className='giris';$('soru').hidden=false;$('nav').hidden=true;$('grup').textContent='Buğra’s Archive';
- const U=el('ul','secim');CAMP.forEach(c=>{const li=el('li'),k=el('button','pul kart'),y=el('span','yazi'),z=el('span'),i=el('span','rs');
-  /* en son sezonun resmi (yoksa resmi olan en yeni sezonunki); BILGI'de giris yazılıysa hep o sezonunki */const g=rk(c,c.giris||c.b.at(-1).s);i.style.backgroundImage=`var(--r-${g})`;i.style.backgroundPosition=ACI[g]||'50% 38%';
-  z.append(el('span','ad',c.ad),el('span','soz',c.grup));y.append(el('span','ust',Object.values(c.b.reduce((t,b)=>({...t,[b.s]:b.e}),{})).reduce((x,y)=>x+y,0)+' Bölüm'),z);k.append(y,i);k.onclick=()=>git_(c.id);li.append(k);U.append(li);kes.observe(k)});
+ const U=el('ul','secim'+(CAMP.length>3?' cok':''));CAMP.forEach(c=>{const li=el('li'),k=el('button','pul kart'),y=el('span','yazi'),z=el('span'),i=el('span','rs');
+  /* en son sezonun resmi (yoksa resmi olan en yeni sezonunki); BILGI'de giris yazılıysa hep o sezonunki */const g=rk(c,c.giris||c.b.at(-1)?.s||1);if(g){i.style.backgroundImage=`var(--r-${g})`;i.style.backgroundPosition=!RESIM[g].tablo&&ACI[g]||'50% 38%'}else i.classList.add('bos');
+  z.append(el('span','ad',c.ad),el('span','soz',c.grup));y.append(el('span','ust',(n=>n?n+' Bölüm':'Yakında')(Object.values(c.b.reduce((t,b)=>({...t,[b.s]:b.e}),{})).reduce((x,y)=>x+y,0))),z);k.append(y,i);k.onclick=()=>git_(c.id);li.append(k);U.append(li);kes.observe(k)});
  $('main').replaceChildren(U);scrollTo(0,0)};
-const ciz=c=>{cur=c;document.body.className='';$('soru').hidden=true;$('nav').hidden=false;$('grup').textContent=c.grup;[...$('nav').children].forEach((b,i)=>b.setAttribute('aria-pressed',CAMP[i]===c));
+/* üstteki S01, S02: dokununca o sezona iner, kaydırdıkça hangi sezonda olunduğunu gösterir */
+const isaretle=s=>{for(const b of $('nav').children)b.setAttribute('aria-pressed',+b.dataset.s===s)};
+addEventListener('scroll',()=>{if(!cur||$('dlg').open)return;const S=[...document.querySelectorAll('section')];if(S.length<2)return;const y=S.filter(x=>x.getBoundingClientRect().top<innerHeight*.45).at(-1)||S[0];isaretle(+y.id.slice(6))},{passive:true});
+const ciz=c=>{cur=c;document.body.className='';$('soru').hidden=true;$('nav').hidden=false;$('grup').textContent='Go To The Archive';const SZ=[...new Set(c.b.map(b=>b.s))];
+ $('nav').replaceChildren(...SZ.map(s=>{const b=el('button','','S'+String(s).padStart(2,'0'));b.dataset.s=s;b.setAttribute('aria-label',s+'. Sezon');b.onclick=()=>$('sezon-'+s).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return b}));isaretle(SZ[0]);
  const M=$('main');M.textContent='';
- for(const s of [...new Set(c.b.map(b=>b.s))]){
+ if(!SZ.length)M.append(el('h2','bosb',c.ad),el('p','hata','İlk bölüm yakında.'));
+ for(const s of SZ){
   const L=c.b.filter(b=>b.s===s),S=el('section'),T=el('div','top'),O=el('div','ok'),say=el('span'),U=el('ul','row');
-  O.append(say);T.append(el('h2','',s+'. Sezon'),O);
+  S.id='sezon-'+s;O.append(say);T.append(el('h2','',c.ad+', '+s+'. Sezon'),O);
   L.forEach(b=>{const li=el('li'),k=el('button','pul kart'),y=el('span','yazi'),u=el('span','ust'),z=el('span'),im=el('span','rs');
    resim(im,c,b);
    u.append(el('span','no',b.no));z.append(el('span','ad',b.ad),el('span','soz',b.sz));y.append(u,z);k.append(y,im);
@@ -179,7 +200,7 @@ $('dlg').addEventListener('touchmove',e=>{if(e.touches.length>1)return;const t=e
 const R=$('ray');
 const ac=i=>{const D=$('dlg'),acik=D.open;if(acik&&i===at)return;at=i;
  if(!acik){R.replaceChildren(...cur.b.map(b=>{const k=el('div','kare'),q=el('article','pul buyuk'),m=el('img'),o=el('div','oku'),u=el('div','ust'),r=RESIM[rk(cur,b.s)];q.tabIndex=0;q.setAttribute('aria-label',b.ad);
-   m.alt='';m.src=r.veri;m.style.aspectRatio=r.oran;u.append(el('span','no',b.no));o.append(u,el('h3','',b.ad),el('span','soz',b.sz),...b.tx.split(/\n+/).filter(Boolean).map(t=>el('p','',t)),el('p','eser',cur.eser));q.append(m,o);k.append(q);kes.observe(q);return k}));
+   m.alt='';if(r){m.src=r.veri;m.style.aspectRatio=r.oran}else m.hidden=true;u.append(el('span','no',b.no));o.append(u,el('h3','',b.ad),el('span','soz',b.sz),...b.tx.split(/\n+/).filter(Boolean).map(t=>el('p','',t)),...(cur.eser?[el('p','eser',cur.eser)]:[]));q.append(m,o);k.append(q);kes.observe(q);return k}));
   kilitle();D.showModal();R.style.scrollSnapType='none';R.scrollLeft=i*R.clientWidth;R.style.scrollSnapType='';R.children[i].firstChild.focus({preventScroll:true})}
  else kaydir(R,i*R.clientWidth)};
 let bekle=0;R.addEventListener('scroll',()=>{clearTimeout(bekle);bekle=setTimeout(()=>{if(!$('dlg').open)return;const i=Math.round(R.scrollLeft/R.clientWidth);if(!cur.b[i])return;at=i;git_(kod(cur,cur.b[i]),true)},140)},{passive:true});
@@ -195,7 +216,7 @@ addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY
  top_=0;kilit=t+170;hdf=y;hdfT=t;kaydir(U,y*a)},{passive:false});
 let en=innerWidth;addEventListener('resize',()=>{if(innerWidth!==en){en=innerWidth;if($('dlg').open)R.scrollLeft=at*R.clientWidth}});
 surukle(R,()=>R.clientWidth);
-const yol=()=>{const h=ADR,c=CAMP.find(c=>h===c.id||h.startsWith(c.id+'-'));if(!c){giris();return}if(c!==cur)ciz(c);const i=c.b.findIndex(b=>kod(c,b)===h);if(i>=0)ac(i);else kapa()};
+const yol=()=>{const h=ADR,c=CAMP.filter(c=>h===c.id||h.startsWith(c.id+'-')).sort((a,b)=>b.id.length-a.id.length)[0];if(!c){giris();return}if(c!==cur)ciz(c);const i=c.b.findIndex(b=>kod(c,b)===h);if(i>=0)ac(i);else kapa()};
 $('grup').onclick=()=>git_('');
 $('dlg').addEventListener('close',()=>{coz();if(cur&&ADR!==cur.id)git_(cur.id);if(sira){const v=sira;sira=null;kur(v)}});
 $('dlg').addEventListener('click',kapa);
@@ -203,16 +224,18 @@ $('dlg').addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='
 addEventListener('popstate',()=>{ADR=location.hash.slice(1);if(CAMP.length)yol()});
 /* veri: aynıysa dokunma, bölüm açıkken gelirse kapanınca uygula */
 let eski='',sira=null;
-const kur=v=>{const y=JSON.stringify(v);if(y===eski)return;if($('dlg').open){sira=v;return}
- const C=v.map((v,i)=>({id:'c'+(i+1),grup:v.ad,eser:'',...BILGI[v.ad.replace(/'/g,'’')],ad:v.ad,b:oku(v.satir)})).filter(c=>c.b.length);if(!C.length)return;
- eski=y;CAMP=C;cur=null;$('nav').replaceChildren(...C.map(c=>{const b=el('button','',c.ad);b.onclick=()=>git_(c.id);return b}));
+const bilgi=ad=>BILGI[ad.replace(/'/g,'’')]||{},kisa=t=>t.toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const gorseller=(v,canli)=>tablodan(v.map(x=>({id:bilgi(x.ad).id||kisa(x.ad),gorsel:x.gorsel})),canli);
+const kur=v=>{const y=JSON.stringify([v.map(x=>[x.ad,x.alt,x.satir]),Object.values(RESIM).map(x=>x.veri)]);if(y===eski)return;if($('dlg').open){sira=v;return}
+ const C=v.map((v,i)=>{const B=bilgi(v.ad);return{eser:'',...B,id:B.id||kisa(v.ad)||'c'+(i+1),grup:v.alt||B.grup||'',ad:v.ad,b:oku(v.satir),gorsel:v.gorsel}});if(!C.length)return;
+ eski=y;CAMP=C;cur=null;
  const Y=scrollY;yol();scrollTo(0,Y)};
 const uygun=v=>Array.isArray(v)&&v.length&&v.every(x=>x&&typeof x.ad==='string'&&Array.isArray(x.satir));
 (async()=>{
  let s=null;try{s=JSON.parse(localStorage.getItem('bolumler'))}catch{}
- if(uygun(s))kur(s);
- const canli=fetch(KAYNAK).then(r=>{if(!r.ok)throw 0;return r.json()}).then(v=>{if(!uygun(v))throw 0;kur(v);try{localStorage.setItem('bolumler',JSON.stringify(v))}catch{}return true}).catch(()=>false);
- if(!eski)try{const v=await(await fetch('bolumler.json')).json();if(!eski&&uygun(v))kur(v)}catch{}
+ if(uygun(s)){await Promise.race([gorseller(s,false),new Promise(t=>setTimeout(t,500))]);kur(s)}
+ const canli=fetch(KAYNAK).then(r=>{if(!r.ok)throw 0;return r.json()}).then(v=>{if(!uygun(v))throw 0;kur(v);gorseller(v,true).then(d=>{if(d)kur(v)});try{localStorage.setItem('bolumler',JSON.stringify(v))}catch{}return true}).catch(()=>false);
+ if(!eski)try{const v=await(await fetch('Episodes.json')).json();if(!eski&&uygun(v))kur(v)}catch{}
  if(!await canli&&!eski)$('main').replaceChildren(el('p','hata','Bölümler şu an yüklenemedi. Sayfayı yenileyin.'));
 })();
 }
